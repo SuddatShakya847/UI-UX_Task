@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facebook Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: #18191a;
+      color: #e4e6eb;
+    }
+
+    body.light-mode {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar,
+    .rightbar {
+      background-color: #242526;
+      padding: 40px;
+      transition: background-color 0.3s;
+    }
+
+    body.light-mode .sidebar,
+    body.light-mode .rightbar {
+      background-color: #f0f2f5;
+    }
+
+    .sidebar {
+      width: 260px;
+    }
+
+    .sidebar h3,
+    .sidebar div {
+      margin: 10px 0;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 10px 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1677F2;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      color: white;
+    }
+
+    .stories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .story {
+      width: 120px;
+      height: 200px;
+      background-color: #3a3b3c;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    body.light-mode .story {
+      background-color: #ddd;
+    }
+
+    .post-box {
+      background-color: #3a3b3c;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+      transition: background-color 0.3s;
+    }
+
+    body.light-mode .post-box {
+      background-color: #e4e6eb;
+    }
+
+    .post-box input {
+      width: 100%;
+      padding: 10px;
+      background: #242526;
+      border: none;
+      color: #e4e6eb;
+      border-radius: 20px;
+    }
+
+    body.light-mode .post-box input {
+      background: #fff;
+      color: #000;
+    }
+
+    .post {
+      background-color: #3a3b3c;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+      transition: background-color 0.3s;
+    }
+
+    body.light-mode .post {
+      background-color: #e4e6eb;
+    }
+
+    .post img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      background-color: white;
+      color: black;
+      padding: 5px 10px;
+      border-radius: 5px;
+      margin-left: 10px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #3a3b3c;
+      color: #fff;
+      min-width: 200px;
+      box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      z-index: 1;
+      border-radius: 8px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content div {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .dropdown-content div:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+
+<body class="dark-mode">
+  <div class="topbar">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <i class="fa-brands fa-facebook fa-xl"></i>
+    <input type="text" placeholder="Search Facebook"
+      style="padding: 5px 10px; border-radius: 20px; border: none; outline: none; font-size: 14px;">
+  </div>
+
+  <div style="display: flex; gap: 140px; align-items: center;">
+    <i class="fa-solid fa-house"></i>
+    <i class="fa-solid fa-tv"></i>
+    <i class="fa-solid fa-store"></i>
+    <i class="fa-solid fa-people-group"></i>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 20px;">
+    <i class="fa-brands fa-facebook-messenger"></i>
+    
+    <!-- Only this icon triggers dropdown -->
+    <div class="dropdown">
+      <i class="fa-solid fa-user"></i>
+      <div class="dropdown-content">
+        <div onclick="toggleTheme()">Toggle Dark/Light Mode</div>
+        <div>Switch to Classic Facebook</div>
+        <div>Send Feedback</div>
+        <div>Log Out</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="container">
+    <div class="sidebar">
+      <div><strong><i class="fa-solid fa-user"></i> Josephine Williams</strong></div>
+      <div><i class="fa-solid fa-user-group"></i> Friends</div>
+      <div><i class="fa-solid fa-clock"></i> Memories</div>
+      <div><i class="fa-solid fa-bookmark"></i> Saved</div>
+      <div><i class="fa-solid fa-tv"></i> Videos</div>
+      <hr>
+      <h3>Shortcuts</h3>
+      <div>Save the Pomeroy Theatre</div>
+      <div>Weekend Trips</div>
+      <div>Jasper's Market</div>
+      <div>Red Table Talk Group</div>
+      <div>Best Hidden Hiking Trails</div>
+    </div>
+    <div class="main-content">
+      <div class="stories">
+        <div class="story">Add to Story</div>
+        <div class="story">Tom Russo</div>
+        <div class="story">Betty Chen</div>
+        <div class="story">Dennis Han</div>
+        <div class="story">Cynthia Lopez</div>
+      </div>
+      <div class="post-box">
+        <input type="text" placeholder="What's on your mind, Josephine?">
+        <div>📷 Photo/Video | 🏷️ Tag Friends | 😊 Feeling/Activity</div>
+      </div>
+      <div class="post">
+        <div><strong>Fiona Ozeri</strong> • 5 hrs</div>
+        <div>Best fireworks show I’ve ever seen!</div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Singapore_fireworks_2005-08-09_img_0317.jpg"
+          alt="Fireworks">
+      </div>
+    </div>
+    <div class="rightbar">
+      <div><strong>Contacts</strong></div>
+      <div>Eric Jones</div>
+      <div>Cynthia Lopez</div>
+      <div>Betty Chen</div>
+      <div>Tina Lim</div>
+      <div>Molly Carter</div>
+    </div>
+  </div>
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      if (body.classList.contains("dark-mode")) {
+        body.classList.remove("dark-mode");
+        body.classList.add("light-mode");
+      } else {
+        body.classList.remove("light-mode");
+        body.classList.add("dark-mode");
+      }
+    }
+  </script>
+</body>
+
+</html>

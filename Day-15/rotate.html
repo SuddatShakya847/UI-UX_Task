@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rotating Pizza</title>
+  <style>
+    body {
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .pizza {
+      width: 500px;
+      height: 500px;
+      animation: rotatePizza 6s linear infinite;
+    }
+
+    @keyframes rotatePizza {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://themewagon.github.io/restoran/img/hero.png" alt="Rotating Pizza" class="pizza">
+
+</body>
+</html>

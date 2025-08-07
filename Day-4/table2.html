@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Table 2</title>
+
+    <style>
+        table,
+        th,
+        td {
+            border: 2px solid;
+            border-collapse: collapse;
+        }
+    </style>
+
+</head>
+
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Header</th>
+                <th>Header</th>
+                <th>Header</th>
+                <th>Header</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="4">Span</td>
+                <!-- <td>Staff Writer</td> -->
+                <!-- <td>Staff Writer</td> -->
+                <td colspan="4">Span</td>
+            </tr>
+            <tr>
+                <!-- <td>1Span</td> -->
+                <!-- <td>Span</td> -->
+                <td colspan="2">Span</td>
+                <td rowspan="3">Span</td>
+            </tr>
+            <tr>
+                <!-- <td>1Span</td> -->
+                <td rowspan="2">Span</td>
+                <td>Span</td>
+                <!-- <td>Span</td> -->
+            </tr>
+            <tr>
+                <!-- <td>1Span</td> -->
+                <!-- <td rowspan="2">3Span</td> -->
+                <td>Span</td>
+                <!-- <td>Span</td> -->
+            </tr>
+
+        </tbody>
+    </table>
+
+
+
+</body>
+
+</html>

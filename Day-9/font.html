@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Two Box Shadows</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Cedarville+Cursive&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f0f0;
+      padding: 40px;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Outer shadow box */
+    .content-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .content-box:hover {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Inset shadow box */
+    .inset-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-family: 'Boldonse', sans-serif;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-family: 'Cedarville Cursive', cursive;
+      font-size: 1.4em;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Outer shadow box -->
+  <div class="content-box">
+    <h1>Elegant Heading</h1>
+    <p>This paragraph uses the Cedarville Cursive font for a charming, handwritten feel. It pairs well with the bold and modern Boldonse heading.</p>
+  </div>
+
+  <!-- Inset shadow box -->
+  <div class="inset-box">
+    <h1>Inset Shadow Box</h1>
+    <p>This box has an inset (inner) shadow, giving it a subtle sunken effect. It adds depth in a different way from the hoverable outer shadow.</p>
+  </div>
+
+</body>
+</html>

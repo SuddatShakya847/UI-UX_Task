@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindrisers Grid UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f2fff7;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 4%;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: green;
+    }
+
+    nav {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .cta-button {
+      background-color: #2f8132;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      padding: 4rem 4%;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text h3 {
+      color: #d4792c;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      color: #216632;
+      line-height: 1.3;
+    }
+
+    .hero-text h1 span {
+      color: #d4792c;
+      text-decoration: underline;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #444;
+      margin-top: 1rem;
+    }
+
+    .orbit-graphic {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      background: url('https://www.mindrisers.com.np/assets/images/banner-solar.svg') no-repeat center;
+      background-size: contain;
+      aspect-ratio: 1 / 1;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      /* adjust based on your bottom card spacing */
+      padding: 2rem 4%;
+      justify-items: stretch;
+      /* ensures all cards stretch equally */
+    }
+
+    .course-card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      text-align: center;
+      transition: 0.3s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      /* force all cards to fill column */
+      box-sizing: border-box;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 128, 0, 0.15);
+      background-color: #e6f5ea;
+    }
+
+    .course-card img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .course-card h4 {
+      font-size: 1.1rem;
+      min-height: 48px;
+      /* Prevent different heading sizes from breaking the layout */
+      margin: 1rem 0 0.5rem;
+      color: #216632;
+    }
+
+    .course-card p {
+      /* font-size: 0.95rem; */
+      margin: 0.25rem 0;
+    }
+
+    .course-card a {
+      color: #1d7c3c;
+      font-weight: bold;
+      text-decoration: none;
+      border: 1px solid #1d7c3c;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .course-card a:hover {
+      background: #1d7c3c;
+      color: #fff;
+    }
+
+    .course-card a::after {
+      content: " →";
+    }
+
+    .courses-heading {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .courses-heading h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      color: #216632;
+      /* Adjust if your theme uses a different color */
+    }
+
+    .courses-heading p {
+      font-size: 1rem;
+      color: #216632;
+      margin-top: 0.5rem;
+    }
+
+
+    @media (max-width: 1024px) {
+      .courses {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .courses {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">mindrisers</div>
+    <nav>
+      <a href="#">Our Courses</a>
+      <a href="#">Post +2 Courses</a>
+      <a href="#">Placement Partner</a>
+      <a href="#">Stories</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact</a>
+      <a href="#" class="cta-button">Send Enquiry</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h3>Before Bachelor Starts</h3>
+      <h1>Become Industry Ready<br>with <span>Mindrisers</span></h1>
+      <p>We provide variety of market demand IT skill courses at Mindrisers. Explore courses and start your IT journey
+        with us.</p>
+    </div>
+    <div class="orbit-graphic">
+      <img src="https://www.mindrisers.com.np/assets/images/courses/banner-image.svg" alt="Mindrisers Graphic" />
+    </div>
+  </section>
+
+  <div class="courses-heading">
+    <h2>Explore Skill Courses</h2>
+    <p>Explore our courses</p>
+  </div>
+
+
+
+  <section class="courses">
+    <div class="course-card">
+      <img src="https://img.icons8.com/color/96/python.png" alt="Python" />
+      <h4>Python with Django Training in Nepal</h4>
+      <p>2.5 months</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://www.mindrisers.com.np/static/Images/courses/digital-marketinng.webp" alt="Marketing" />
+      <h4>Digital Marketing Training in Nepal</h4>
+      <p>2.5 months</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://img.icons8.com/color/96/adobe-photoshop.png" alt="Graphic" />
+      <h4>Graphic Design Training in Nepal</h4>
+      <p>2.5 months</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://img.icons8.com/color/96/html-5--v1.png" alt="Web Design" />
+      <h4>Web Design Training in Nepal</h4>
+      <p>2.5 months</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://www.mindrisers.com.np/static/Images/courses/UI-ux.webp" alt="UIUX" />
+      <h4>UI/UX Training in Nepal</h4>
+      <p>2.5 months</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://img.icons8.com/color/96/adobe-illustrator.png" alt="Illustrator" />
+      <h4>Adobe Illustrator Training</h4>
+      <p>1 month</p>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="course-card">
+      <img src="https://img.icons8.com/color/96/adobe-premiere-pro.png" alt="Multimedia" />
+      <h4>Multimedia Marketing Pro Training</h4>
+      <p>4 months</p>
+      <a href="#">Learn More</a>
+    </div>
+  </section>
+
+</body>
+
+</html>
